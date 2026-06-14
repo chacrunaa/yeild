@@ -1,0 +1,79 @@
+site_name: Template Service
+site_description: Техническая документация по шаблонному backend-сервису
+site_author: Template Team
+docs_dir: docs
+
+theme:
+  name: material
+  language: ru
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Темная тема
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Светлая тема
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.tabbed:
+      alternate_style: true
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Главная: index.md
+  - Development:
+    - Индекс: development/index.md
+    - Source of Truth and Workflow: development/source-of-truth-and-workflow.md
+    - Architecture and Boundaries: development/architecture-and-boundaries.md
+    - Implementation Rules: development/implementation-rules.md
+    - Delivery Checklist: development/delivery-checklist.md
+  - Обзор доменов: domains-overview.md
+  - Спецификации:
+    - Индекс: specifications/index.md
+    - Example:
+      - Индекс: specifications/example/index.md
+    - Runtime:
+      - Индекс: specifications/runtime/index.md
+      - GET /jobs: specifications/runtime/GET-jobs.md
+      - POST /jobs/rerun: specifications/runtime/POST-jobs-rerun.md
+    - Задача notification: specifications/notification-domain-task.md
+  - Technical:
+    - Индекс: technical/index.md
+    - Service Architecture: technical/service-architecture.md
+    - Authentication Flow: technical/authentication-flow.md
+    - Errors: technical/errors.md
+    - Migrations Rollout: technical/migrations-rollout.md
+    - Optimistic Locking: technical/optimistic-locking.md
+    - Outbox Pattern: technical/outbox-pattern.md
+    - Local Stack: technical/local-stack.md
+    - WebSocket: technical/websocket.md

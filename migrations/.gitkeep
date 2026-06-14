@@ -1,0 +1,5 @@
+# Каталог миграций (goose).
+# В шаблоне пуст — схему БД пишет разработчик: по одной подпапке на домен
+# (migrations/<domain>/), файлы вида <YYYYMMDDhhmmss>_<name>.sql с блоками
+# -- +goose Up / -- +goose Down. Раннер (internal/infrastructure/database/migrations)
+# рекурсивно обходит подпапки и применяет их в порядке версий.

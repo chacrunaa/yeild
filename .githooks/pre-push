@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Pre-push hook: Migration Linter + go build + go test перед публикацией.
+# Активируется через `make init` (git config core.hooksPath .githooks).
+# Linter БЛОКИРУЕТ push при out-of-order миграции (класс 1, exit 1); класс 2 —
+# предупреждение. Build/test упадут — push тоже отклонят.
+# Аварийный обход линтера: ALLOW_MIGRATION_OUT_OF_ORDER=1 git push ...
+# Integration-тесты миграций (TestMigrationIntegration_*) скипаются автоматически
+# без APP_MIGRATION_INTEGRATION=1.
+
+set -euo pipefail
+
+cd "$(git rev-parse --show-toplevel)"
+
+export GOCACHE="${GOCACHE:-/tmp/template-go-build-cache}"
+
+echo "==> pre-push: Migration Linter (fetch origin/dev)..."
+git fetch origin dev 2>&1 | sed 's/^/    /'
+bash scripts/lint-migrations.sh origin/dev
+
+echo "==> pre-push: go build ./..."
+go build ./...
+
+echo "==> pre-push: go test ./..."
+go test ./...
+
+echo "==> pre-push: OK"
